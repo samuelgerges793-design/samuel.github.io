@@ -227,53 +227,53 @@ convert_temperature() {
 }
 
 
-# ---------- Command-line arguments ----------
+# ---------- Main menu (keeps running until the user picks 6) ----------
 
-if [ $# -gt 1 ]
+main_menu() {
+    menu=0
+    while [ "$menu" != "6" ]
+    do
+        echo
+        echo "========================"
+        echo "  UNIT CONVERSION MENU"
+        echo "========================"
+        echo "1. Length (km, miles, cm, inches, feet)"
+        echo "2. Weight (kg, lbs)"
+        echo "3. Temperature (Celsius, Fahrenheit, Kelvin)"
+        echo "4. View Conversion History"
+        echo "5. Clear Conversion History"
+        echo "6. Exit"
+        echo "========================"
+        ask_choice "Select an option [1-6]: " 6
+        menu=$choice
+
+        case $menu in
+            1) convert_length ;;
+            2) convert_weight ;;
+            3) convert_temperature ;;
+            4) view_history ;;
+            5) clear_history ;;
+        esac
+    done
+    echo "Thank you for using Unit Flip. Goodbye!"
+}
+
+
+# ---------- Start here: check the command-line arguments ----------
+# No arguments = open the menu. "history" or "help" = do that one thing.
+
+if [ $# -eq 0 ]
+then
+    main_menu
+elif [ $# -gt 1 ]
 then
     echo "Too many arguments. Usage: ./unit_converter.sh [history | help]"
-    exit 1
 elif [ "$1" = "history" ]
 then
     view_history
-    exit 0
 elif [ "$1" = "help" ]
 then
     echo "Usage: ./unit_converter.sh [history | help]"
-    exit 0
-elif [ $# -eq 1 ]
-then
+else
     echo "Unknown option: $1. Usage: ./unit_converter.sh [history | help]"
-    exit 1
 fi
-
-
-# ---------- Main menu (keeps running until the user picks 6) ----------
-
-menu=0
-while [ "$menu" != "6" ]
-do
-    echo
-    echo "========================"
-    echo "  UNIT CONVERSION MENU"
-    echo "========================"
-    echo "1. Length (km, miles, cm, inches, feet)"
-    echo "2. Weight (kg, lbs)"
-    echo "3. Temperature (Celsius, Fahrenheit, Kelvin)"
-    echo "4. View Conversion History"
-    echo "5. Clear Conversion History"
-    echo "6. Exit"
-    echo "========================"
-    ask_choice "Select an option [1-6]: " 6
-    menu=$choice
-
-    case $menu in
-        1) convert_length ;;
-        2) convert_weight ;;
-        3) convert_temperature ;;
-        4) view_history ;;
-        5) clear_history ;;
-    esac
-done
-
-echo "Thank you for using Unit Flip. Goodbye!"
